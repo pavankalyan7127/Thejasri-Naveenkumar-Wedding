@@ -1,0 +1,173 @@
+import { useRef, useEffect, useState } from 'react'
+import '../styles.css'
+import arrivalImage from '../assets/Marriage Schedule/Bride & Groom Arrival.png'
+import djPartyImage from '../assets/Marriage Schedule/DJ Party Begins.png'
+import receptionImage from '../assets/Marriage Schedule/Reception.png'
+import dinnerImage from '../assets/Marriage Schedule/Dinner.png'
+import muhurthamImage from '../assets/Marriage Schedule/Muhurtham.png'
+import breakfastImage from '../assets/Marriage Schedule/Breakfast.png'
+
+function Timeline() {
+  const sectionRef = useRef(null)
+  const timelineRef = useRef(null)
+  const timelineItems = useRef([])
+  const [pointerPosition, setPointerPosition] = useState(0)
+  const [activeItems, setActiveItems] = useState({})
+
+  // Map titles to images
+  const imageMap = {
+    'Bride & Groom Arrival': arrivalImage,
+    'DJ Party Begins': djPartyImage,
+    'Reception': receptionImage,
+    'Dinner': dinnerImage,
+    'Muhurtham': muhurthamImage,
+    'Breakfast': breakfastImage
+  }
+
+  const events = [
+    {
+      time: '21st February 2026, 06:30 PM',
+      title: 'Bride & Groom Arrival',
+      description: 'Traditional turmeric ceremony to bless the couple',
+    },
+    {
+      time: '21st February 2026, 06:45 PM',
+      title: 'DJ Party Begins',
+      description: 'Beautiful henna designs and celebrations',
+    },
+    {
+      time: '21st February 2026, 7:00 PM',
+      title: 'Reception',
+      description: 'Pre-wedding rituals and blessings'
+    },
+    {
+      time: '21st February 2026, 7:30 PM',
+      title: 'Dinner',
+      description: 'The sacred union of two souls'
+    },
+    {
+      time: '22nd February 2026, 7:00 AM',
+      title: 'Muhurtham',
+      description: 'Celebration, music, and delicious feast'
+    },
+    {
+      time: '22nd February 2026, 7:30 PM',
+      title: 'Breakfast',
+      description: 'Event description'
+    }
+  ]
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current) return
+
+      const section = sectionRef.current
+      const sectionRect = section.getBoundingClientRect()
+      const windowHeight = window.innerHeight
+      const scrollY = window.scrollY
+
+      // Calculate section boundaries
+      const sectionTop = sectionRect.top + scrollY
+      const sectionBottom = sectionRect.bottom + scrollY
+      const totalHeight = sectionBottom - sectionTop
+      
+      // Current scroll position relative to section
+      const currentScroll = scrollY + windowHeight * 0.5
+      const relativeScroll = currentScroll - sectionTop
+      
+      // Calculate pointer position (0 to 100%)
+      const progress = Math.min(Math.max(relativeScroll / totalHeight, 0), 1)
+      setPointerPosition(progress * 100)
+
+      // Check which items are active - only the one closest to pointer
+      const newActiveItems = {}
+      let closestIndex = -1
+      let closestDistance = Infinity
+      
+      // Calculate pointer's absolute position on the timeline
+      const pointerAbsolutePosition = sectionTop + relativeScroll
+      
+      // First, initialize all items as inactive
+      timelineItems.current.forEach((item, index) => {
+        if (item) {
+          newActiveItems[index] = false
+        }
+      })
+      
+      // Then find the closest item
+      timelineItems.current.forEach((item, index) => {
+        if (item) {
+          const itemRect = item.getBoundingClientRect()
+          const itemCenter = itemRect.top + scrollY + (itemRect.height / 2)
+          
+          // Calculate distance from pointer to item center
+          const distance = Math.abs(pointerAbsolutePosition - itemCenter)
+          
+          // Track the closest item
+          if (distance < closestDistance) {
+            closestDistance = distance
+            closestIndex = index
+          }
+        }
+      })
+      
+      // Only activate the closest item if it's within reasonable range (200px)
+      if (closestIndex !== -1 && closestDistance < 200) {
+        newActiveItems[closestIndex] = true
+      }
+      
+      setActiveItems(newActiveItems)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  return (
+    <section ref={sectionRef} className="timeline-section" id="schedule">
+      <div className="container">
+        <h2 className="section-title">Wedding Schedule</h2>
+        <div ref={timelineRef} className="timeline">
+          {/* Vertical White Line */}
+          <div className="timeline-vertical-line"></div>
+          
+          {/* Red Pointer */}
+          <div 
+            className="timeline-scroll-pointer"
+            style={{
+              top: `${pointerPosition}%`,
+              transform: 'translate(-50%, -50%)'
+            }}
+          ></div>
+
+          {events.map((event, index) => (
+            <div
+              key={index}
+              ref={(el) => (timelineItems.current[index] = el)}
+              className={`timeline-item ${activeItems[index] ? 'active' : ''}`}
+            >
+              <div className="timeline-content">
+                <div className="timeline-time">{event.time}</div>
+                <h3>{event.title}</h3>
+                {imageMap[event.title] && (
+                  <div className="timeline-image-wrapper">
+                    <img 
+                      src={imageMap[event.title]} 
+                      alt={event.title}
+                      className="timeline-image"
+                    />
+                  </div>
+                )}
+                <p>{event.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Timeline
