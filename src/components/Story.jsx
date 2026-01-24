@@ -1,16 +1,31 @@
 import { useRef, useEffect, useState } from 'react'
 import '../styles.css'
 import brideImage from '../assets/About bride and groom/bride.JPG'
-import groomImage from '../assets/About bride and groom/Groom.JPG'
+import groomImage from '../assets/About bride and groom/Groom.png'
 
 function Story() {
   const sectionRef = useRef(null)
+  const titleRef = useRef(null)
   const brideSectionRef = useRef(null)
   const groomSectionRef = useRef(null)
   const timelineRef = useRef(null)
   const [pointerPosition, setPointerPosition] = useState(0)
   const [brideActive, setBrideActive] = useState(false)
   const [groomActive, setGroomActive] = useState(false)
+  const [titleInView, setTitleInView] = useState(false)
+
+  useEffect(() => {
+    const el = titleRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setTitleInView(entry.isIntersecting)
+      },
+      { threshold: 0.3 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,7 +74,12 @@ function Story() {
   return (
     <section ref={sectionRef} className="about-section" id="story">
       <div className="container">
-        <h2 className="section-title">About the Groom & Bride</h2>
+        <h2
+          ref={titleRef}
+          className={`section-title about-text-title ${titleInView ? 'about-title-fade' : ''}`}
+        >
+          About the<br />Bride & Groom
+        </h2>
         
         {/* Timeline Structure */}
         <div className="timeline-container">
@@ -110,8 +130,10 @@ function Story() {
               <h3 className="about-title">NAVEENKUMAR</h3>
               <h5 className='degree'>B.C.A.,  M.Tech., <br /> Senior Associate Consultant(VMware), Infosys, Bangalore</h5>
               <p className="about-text">
-                A charming gentleman with a heart of gold. Naveen is known for his warmth, humor, and 
-                unwavering dedication to those he loves. His presence brings comfort and happiness to everyone.
+                    Naveen is a kind and charming gentleman known for his warmth, sense of humour, 
+                    and strong dedication to the people he cares about. His presence brings comfort 
+                    and happiness to those around him. He has a creative mind and enjoys exploring 
+                    new places.
               </p>
               
             </div>

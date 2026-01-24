@@ -6,6 +6,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Edu+SA+Hand:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+SA+Hand:wght@400..700&family=Ms+Madi&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kumar+One+Outline&family=Oleo+Script:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kumar+One+Outline&family=Rampart+One&display=swap');
 
 /* Reset and Base Styles */
 * {
@@ -338,12 +342,58 @@ section {
     z-index: 1;
 }
 
+.about-text-title{
+    font-family: "Ms Madi", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(3rem, 7vw, 5rem);
+}
+
+.about-text-title:not(.about-title-fade) {
+    opacity: 0;
+}
+
+.about-title-fade {
+    animation: aboutTitleFade 1s ease-out both;
+}
+
+@keyframes aboutTitleFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.wedding-schedule{
+  font-family: "Kumar One Outline", system-ui;
+  font-weight: 400;
+  font-style: normal;  
+  /* font-family: "Rampart One", sans-serif;
+  font-weight: 400;
+  font-style: normal; */
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+
+
+
+.wedding-schedule-animate {
+  animation: scheduleTitleReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scheduleTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    
     text-align: center;
     margin-bottom: 50px;
-    background: var(--gradient-gold);
+    background: white;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -557,10 +607,25 @@ section {
     transition: color 0.6s ease;
 }
 
-/* Timeline Section */
+/* Timeline Section – night (cards 1–4) vs morning (cards 5–6) */
 .timeline-section {
-    
     position: relative;
+    background: linear-gradient(180deg, #0a0a0a 0%, #121212 35%, #1a1a1a 100%);
+    overflow: hidden;
+}
+
+.timeline-section-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #ffecd2 0%, #ffb366 35%, #ff8c42 100%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 1.2s ease;
+}
+
+.timeline-section-content {
+    position: relative;
+    z-index: 1;
 }
 
 .timeline {

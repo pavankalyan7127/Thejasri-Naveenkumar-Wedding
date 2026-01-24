@@ -1,9 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import '../styles.css'
 import image1 from '../assets/Save the Date/1.JPG'
-import image2 from '../assets/Save the Date/2.JPG'
 import image3 from '../assets/Save the Date/3.JPG'
-import image4 from '../assets/Save the Date/4.JPG'
 
 function Gallery() {
   const galleryItems = useRef([])
@@ -67,7 +65,7 @@ function Gallery() {
     }
   }, [])
 
-  const galleryImages = [image1, image2, image3, image4]
+  const galleryImages = [image1, image3]
 
   // Function to split text into letters with animation
   const splitTextIntoLetters = (text, className) => {
@@ -96,7 +94,7 @@ function Gallery() {
             {splitTextIntoLetters('SAVE THE DATE', 'title-letter')}
           </h2>
           <p className="save-the-date">
-            {splitTextIntoLetters('22 . 02 . 26', 'date-letter')}
+            {splitTextIntoLetters('22 . 02 . 2026', 'date-letter')}
           </p>
         </div>
         <div className="gallery-grid">

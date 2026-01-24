@@ -9,10 +9,13 @@ import breakfastImage from '../assets/Marriage Schedule/Breakfast.png'
 
 function Timeline() {
   const sectionRef = useRef(null)
+  const titleRef = useRef(null)
   const timelineRef = useRef(null)
   const timelineItems = useRef([])
   const [pointerPosition, setPointerPosition] = useState(0)
   const [activeItems, setActiveItems] = useState({})
+  const [titleInView, setTitleInView] = useState(false)
+  const [isMorning, setIsMorning] = useState(false)
 
   // Map titles to images
   const imageMap = {
@@ -47,7 +50,7 @@ function Timeline() {
       description: 'A delicious feast served with love and togetherness.'
     },
     {
-      time: '22nd February 2026, 7:00 AM',
+      time: '22nd February 2026, 7:30 AM',
       title: 'Muhurtham',
       description: 'The sacred moment when two souls are forever united.'
     },
@@ -58,6 +61,17 @@ function Timeline() {
     }
 
   ]
+
+  useEffect(() => {
+    const el = titleRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setTitleInView(entry.isIntersecting),
+      { threshold: 0.3 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,6 +131,16 @@ function Timeline() {
       if (closestIndex !== -1 && closestDistance < 200) {
         newActiveItems[closestIndex] = true
       }
+
+      // Night (cards 1–4) vs morning (cards 5–6): switch when pointer reaches 5th card
+      const fifthItem = timelineItems.current[4]
+      let morning = false
+      if (fifthItem) {
+        const fifthRect = fifthItem.getBoundingClientRect()
+        const fifthTop = fifthRect.top + scrollY
+        morning = pointerAbsolutePosition >= fifthTop
+      }
+      setIsMorning(morning)
       
       setActiveItems(newActiveItems)
     }
@@ -129,8 +153,18 @@ function Timeline() {
 
   return (
     <section ref={sectionRef} className="timeline-section" id="schedule">
-      <div className="container">
-        <h2 className="section-title">Wedding Schedule</h2>
+      <div
+        className="timeline-section-bg-overlay"
+        style={{ opacity: isMorning ? 1 : 0 }}
+        aria-hidden="true"
+      />
+      <div className="container timeline-section-content">
+        <h2
+          ref={titleRef}
+          className={`section-title wedding-schedule ${titleInView ? 'wedding-schedule-animate' : ''}`}
+        >
+          Wedding Schedule
+        </h2>
         <div ref={timelineRef} className="timeline">
           {/* Vertical White Line */}
           <div className="timeline-vertical-line"></div>
