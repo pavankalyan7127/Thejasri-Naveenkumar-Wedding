@@ -1,3 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Signature&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
+
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -168,9 +176,12 @@ body {
 }
 
 .couple-names {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 700;
+  font-family: "Allura", cursive;
+  font-weight: 800;
+  font-style: normal;
+  
+
+    font-size: clamp(6rem, 12vw, 10rem);
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
@@ -184,8 +195,9 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    /* text-shadow: 0 0 30px rgba(255, 215, 0, 0.5); */
     animation: glow 3s ease-in-out infinite;
+    
 }
 
 .name-1 {
@@ -217,10 +229,17 @@ body {
 }
 
 .wedding-subtitle {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(3.5rem, 10vw, 4.5rem);
+    /* font-family: 'Dancing Script', cursive;
+    font-size: clamp(4rem, 12vw, 5.5rem);
     color: var(--primary-silver);
-    margin-bottom: 40px;
+    margin-bottom: 40px; */
+    /* font-family: "Momo Signature", cursive;
+    font-weight: 400;
+    font-style: normal; */
+
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .scroll-indicator {
@@ -702,12 +721,68 @@ section {
 }
 
 .save-the-date {
-    font-family: 'Playfair Display', serif;
+    /* font-family: 'Playfair Display', serif;
     font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: 600;
+    margin-top: 15px;
+    letter-spacing: 5px; */
+
+    font-family: "Bitcount Prop Single", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
     color: black;
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0;
+    display: inline-block;
+}
+
+/* Letter animation styles */
+.letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: none;
+}
+
+.save-the-date-header.animate-letters .letter {
+    animation: slideInLetter 0.6s ease-out forwards;
+}
+
+/* Reset animation when class is removed */
+.save-the-date-header:not(.animate-letters) .letter {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: none;
+}
+
+.letter-space {
+    display: inline-block;
+    width: 0.3em;
+}
+
+.title-letter {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.date-letter {
+    font-size: clamp(2rem, 6vw, 3.5rem);
     margin-top: 15px;
     letter-spacing: 5px;
+}
+
+@keyframes slideInLetter {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .gallery-grid {
@@ -1155,6 +1230,15 @@ section {
         margin-top: 12px;
     }
 
+    .title-letter {
+        font-size: clamp(1.8rem, 8vw, 3rem);
+    }
+
+    .date-letter {
+        font-size: clamp(1.8rem, 8vw, 3rem);
+        letter-spacing: 3px;
+    }
+
     .about-section {
         padding: 40px 0;
     }
@@ -1316,7 +1400,7 @@ section {
     }
 
     .couple-names {
-        font-size: clamp(2rem, 10vw, 4rem);
+        font-size: clamp(4rem, 14vw, 6rem);
         margin-bottom: 15px;
     }
 
@@ -1325,7 +1409,7 @@ section {
     }
 
     .wedding-subtitle {
-        font-size: clamp(1.2rem, 5vw, 2rem);
+        font-size: clamp(2.5rem, 12vw, 4rem);
         margin-bottom: 30px;
     }
 
@@ -1340,6 +1424,34 @@ section {
 
     .countdown-number {
         font-size: 1.8rem;
+    }
+}
+
+/* Additional mobile breakpoints for wedding-subtitle and couple-names */
+@media (max-width: 425px) {
+    .wedding-subtitle {
+        font-size: clamp(2.8rem, 14vw, 4.5rem);
+    }
+    .couple-names {
+        font-size: clamp(4.5rem, 16vw, 6.5rem);
+    }
+}
+
+@media (max-width: 375px) {
+    .wedding-subtitle {
+        font-size: clamp(2.5rem, 13vw, 4rem);
+    }
+    .couple-names {
+        font-size: clamp(4rem, 18vw, 6rem);
+    }
+}
+
+@media (max-width: 320px) {
+    .wedding-subtitle {
+        font-size: clamp(2.2rem, 12vw, 3.5rem);
+    }
+    .couple-names {
+        font-size: clamp(3.5rem, 20vw, 5.5rem);
     }
 }
 

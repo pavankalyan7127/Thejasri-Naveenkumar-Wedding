@@ -28,33 +28,35 @@ function Timeline() {
     {
       time: '21st February 2026, 06:30 PM',
       title: 'Bride & Groom Arrival',
-      description: 'Traditional turmeric ceremony to bless the couple',
+      description: 'The grand entrance where all eyes and hearts welcome the couple.'
     },
+
     {
       time: '21st February 2026, 06:45 PM',
       title: 'DJ Party Begins',
-      description: 'Beautiful henna designs and celebrations',
+      description: 'Lights up, beats drop, and the celebration hits the dance floor.'
     },
     {
       time: '21st February 2026, 7:00 PM',
       title: 'Reception',
-      description: 'Pre-wedding rituals and blessings'
+      description: 'An elegant evening of smiles, greetings, and heartfelt wishes.'
     },
     {
       time: '21st February 2026, 7:30 PM',
       title: 'Dinner',
-      description: 'The sacred union of two souls'
+      description: 'A delicious feast served with love and togetherness.'
     },
     {
       time: '22nd February 2026, 7:00 AM',
       title: 'Muhurtham',
-      description: 'Celebration, music, and delicious feast'
+      description: 'The sacred moment when two souls are forever united.'
     },
     {
-      time: '22nd February 2026, 7:30 PM',
+      time: '22nd February 2026, 7:30 AM',
       title: 'Breakfast',
-      description: 'Event description'
+      description: 'A warm morning meal shared as newly joined families.'
     }
+
   ]
 
   useEffect(() => {
