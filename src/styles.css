@@ -10,6 +10,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Kumar+One+Outline&family=Oleo+Script:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Kumar+One+Outline&family=Rampart+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
 
 /* Reset and Base Styles */
 * {
@@ -186,7 +188,7 @@ body {
   font-style: italic;
   
 
-    font-size: clamp(5rem, 10vw, 8rem);
+    font-size: clamp(4.75rem, 9.5vw, 7.5rem);
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
@@ -372,7 +374,9 @@ section {
   font-size: clamp(3rem, 7vw, 5rem);
 }
 
-
+.wedding-schedule:not(.wedding-schedule-animate) {
+  opacity: 0;
+}
 
 .wedding-schedule-animate {
   animation: scheduleTitleReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -389,19 +393,82 @@ section {
   }
 }
 
+.counting-down{
+    font-family: "Chakra Petch", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(3rem, 7vw, 5rem);
+
+}
+
+.Wedding-venue{
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: clamp(3rem, 7vw, 5rem);
+  
+}
+
 .section-title {
     
     text-align: center;
-    margin-bottom: 50px;
+    
     background: white;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
+.section-title.Wedding-venue {
+    background: none;
+    -webkit-text-fill-color: #000;
+    color: #000;
+}
+
 /* Countdown Section */
 .countdown-section {
-    background: var(--gradient-timeline);
+    background: #5D866C;
+}
+
+.countdown-section .section-title {
+    margin-bottom: 30px;
+}
+
+.countdown-section.countdown-animate .countdown-title {
+    animation: countdownTitleReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.countdown-section.countdown-animate .countdown-timer .countdown-item {
+    animation: countdownBoxReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.countdown-section.countdown-animate .countdown-timer .countdown-item:nth-child(1) { animation-delay: 0.15s; }
+.countdown-section.countdown-animate .countdown-timer .countdown-item:nth-child(2) { animation-delay: 0.25s; }
+.countdown-section.countdown-animate .countdown-timer .countdown-item:nth-child(3) { animation-delay: 0.35s; }
+.countdown-section.countdown-animate .countdown-timer .countdown-item:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes countdownTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes countdownBoxReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .countdown-timer {
@@ -415,7 +482,7 @@ section {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    padding: 30px 25px;
+    padding: 22px 18px;
     min-width: 120px;
     text-align: center;
     border: 2px solid rgba(255, 215, 0, 0.3);
@@ -607,25 +674,10 @@ section {
     transition: color 0.6s ease;
 }
 
-/* Timeline Section – night (cards 1–4) vs morning (cards 5–6) */
+/* Timeline Section */
 .timeline-section {
     position: relative;
-    background: linear-gradient(180deg, #0a0a0a 0%, #121212 35%, #1a1a1a 100%);
-    overflow: hidden;
-}
-
-.timeline-section-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, #ffecd2 0%, #ffb366 35%, #ff8c42 100%);
-    pointer-events: none;
-    z-index: 0;
-    transition: opacity 1.2s ease;
-}
-
-.timeline-section-content {
-    position: relative;
-    z-index: 1;
+    background: #5A7ACD;
 }
 
 .timeline {
@@ -898,7 +950,80 @@ section {
 
 /* Venue Section */
 .venue-section {
-    background: var(--gradient-venue);
+    background: #FFA4A4;
+}
+
+.venue-info.visible {
+    animation: venueBoxInLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.venue-map.visible {
+    animation: venueBoxInRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.venue-info.visible h3 {
+    animation: venueTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.12s;
+}
+
+.venue-info.visible .venue-address {
+    animation: venueTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.22s;
+}
+
+.venue-map.visible .map-container {
+    animation: venueMapPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.1s;
+}
+
+@keyframes venueBoxInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.98);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes venueBoxInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px) scale(0.98);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes venueTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes venueMapPop {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .venue-content {
@@ -936,7 +1061,6 @@ section {
 
 .venue-address {
     font-size: 1.1rem;
-    margin-bottom: 30px;
     line-height: 1.8;
     color: rgba(0, 0, 0, 0.8);
     text-align: center;
@@ -1170,6 +1294,44 @@ section {
     color: black;
 }
 
+.footer.footer-animate .footer-text {
+    animation: footerReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.footer.footer-animate .footer-subtext {
+    animation: footerReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.12s;
+}
+
+.footer.footer-animate .social-links .directions-btn {
+    animation: footerButtonReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.24s;
+}
+
+@keyframes footerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes footerButtonReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .social-links {
     display: flex;
     justify-content: center;
@@ -1283,7 +1445,7 @@ section {
 
     .countdown-item {
         min-width: 80px;
-        padding: 20px 15px;
+        padding: 16px 12px;
     }
 
     .gallery-grid {
@@ -1470,7 +1632,7 @@ section {
     }
 
     .couple-names {
-        font-size: clamp(3.25rem, 12vw, 5rem);
+        font-size: clamp(3.1rem, 11.5vw, 4.8rem);
         margin-bottom: 15px;
     }
 
@@ -1487,9 +1649,18 @@ section {
         margin-top: 40px;
     }
 
+    .countdown-timer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
     .countdown-item {
-        min-width: 70px;
-        padding: 15px 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 12px 10px;
     }
 
     .countdown-number {
@@ -1503,7 +1674,7 @@ section {
         font-size: clamp(1.35rem, 7.5vw, 2.25rem);
     }
     .couple-names {
-        font-size: clamp(3.75rem, 14vw, 5.5rem);
+        font-size: clamp(3.55rem, 13.5vw, 5.2rem);
     }
 }
 
@@ -1512,7 +1683,7 @@ section {
         font-size: clamp(1.2rem, 7vw, 2rem);
     }
     .couple-names {
-        font-size: clamp(3.25rem, 15vw, 5rem);
+        font-size: clamp(3.1rem, 14.5vw, 4.8rem);
     }
 }
 
@@ -1521,7 +1692,7 @@ section {
         font-size: clamp(1rem, 6vw, 1.75rem);
     }
     .couple-names {
-        font-size: clamp(3rem, 18vw, 5rem);
+        font-size: clamp(2.85rem, 17vw, 4.8rem);
     }
 }
 

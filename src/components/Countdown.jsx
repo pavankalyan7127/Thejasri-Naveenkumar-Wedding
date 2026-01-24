@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import '../styles.css'
 
 function Countdown() {
+  const sectionRef = useRef(null)
+  const [animateIn, setAnimateIn] = useState(false)
   const [timeLeft, setTimeLeft] = useState({
     days: '00',
     hours: '00',
@@ -11,8 +13,9 @@ function Countdown() {
 
   useEffect(() => {
     const updateCountdown = () => {
-      // Wedding date: February 21, 2026 at 6:30 PM (first event time)
-      const weddingDate = new Date('2026-02-21T18:30:00').getTime()
+      // Target: 21/02/2026, 12:00 AM (midnight) — local time
+      // (Month is 0-based in JS Date: 1 = February)
+      const weddingDate = new Date(2026, 1, 21, 0, 0, 0).getTime()
       const now = new Date().getTime()
       const distance = weddingDate - now
 
@@ -47,10 +50,27 @@ function Countdown() {
     return () => clearInterval(interval)
   }, [])
 
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setAnimateIn(entry.isIntersecting),
+      { threshold: 0.25 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="countdown-section" id="countdown">
+    <section
+      ref={sectionRef}
+      className={`countdown-section ${animateIn ? 'countdown-animate' : ''}`}
+      id="countdown"
+    >
       <div className="container">
-        <h2 className="section-title">Counting Down to Our Special Day</h2>
+        <h2 className="section-title counting-down countdown-title">
+          Counting Down to The Special Day
+        </h2>
         <div className="countdown-timer">
           <div className="countdown-item">
             <div className="countdown-number">{timeLeft.days}</div>

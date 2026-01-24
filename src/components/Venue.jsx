@@ -50,7 +50,7 @@ function Venue() {
   return (
     <section className="venue-section" id="venue">
       <div className="container">
-        <h2 className="section-title">Wedding Venue</h2>
+        <h2 className="section-title Wedding-venue">Wedding Venue</h2>
         <div className="venue-content">
           <div ref={venueInfoRef} className="venue-info animate-on-scroll">
             <h3>PMP Dhanalakshmi Mahal</h3>
@@ -59,15 +59,7 @@ function Venue() {
               National Highway 46, Phase 1, Sathuvachari, Vellore, Tamil Nadu 632009
             </p>
             
-            <a
-              href={mapsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="directions-btn"
-              onClick={createRipple}
-            >
-              Get Directions
-            </a>
+           
           </div>
           <div ref={venueMapRef} className="venue-map animate-on-scroll">
             <div className="map-container">
