@@ -216,7 +216,6 @@ body {
     font-family: 'Dancing Script', cursive;
     font-size: clamp(1.6rem, 4vw, 3.2rem);
     color: var(--primary-gold);
-    margin: 10px 0;
 }
 
 @keyframes glow {
@@ -735,7 +734,7 @@ section {
 
     font-family: "Bitcount Prop Single", system-ui;
     font-optical-sizing: auto;
-    font-weight: 400;
+    font-weight: 600;
     font-style: normal;
     color: black;
     font-variation-settings:
